@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { MapPin, PlayCircle, CalendarPlus } from "lucide-react";
+import { MapPin, CalendarPlus } from "lucide-react";
 import { Hero } from "@/components/wedding/Hero";
 import { Countdown } from "@/components/wedding/Countdown";
 import { Reveal } from "@/components/wedding/Section";
@@ -7,11 +7,12 @@ import { SectionTitle } from "@/components/wedding/Ornaments";
 import { WishLantern } from "@/components/wedding/WishLantern";
 import { WeddingFooter } from "@/components/wedding/WeddingFooter";
 import { InvitationOpener } from "@/components/wedding/InvitationOpener";
+import { MusicPlayer } from "@/components/wedding/MusicPlayer";
 import { couple, events, residenceVenue, weddingVenue, downloadICS } from "@/lib/wedding";
 import { useParallax } from "@/hooks/use-reveal";
 import floral from "@/assets/floral-spray.png";
 import floralDivider from "@/assets/bougainvillea-divider.png";
-import coupleMountain from "@/assets/couple-mountain.jpg";
+import coupleMountain from "@/assets/couple-mountain-illustration.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,7 +27,7 @@ export const Route = createFileRoute("/")({
       {
         property: "og:description",
         content:
-          "Celebrations from 1–5 March 2027 in Ludhiana. View ceremony schedule, Taj Resort venue tour, maps and calendar invite.",
+          "Celebrations from 1–5 March 2027 in Ludhiana. View ceremony schedule, venue locations and calendar invite.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -41,6 +42,7 @@ function Invitation() {
   return (
     <main className="paper overflow-x-hidden">
       <InvitationOpener />
+      <MusicPlayer />
       <Hero />
 
       {/* Countdown */}
@@ -78,7 +80,7 @@ function Invitation() {
           <figure className="card-soft mx-auto mt-8 max-w-xs overflow-hidden p-2.5">
             <img
               src={coupleMountain}
-              alt={`${couple.groom} and ${couple.bride} smiling together in the mountains`}
+              alt={`Watercolor illustration of ${couple.groom} and ${couple.bride} in the mountains`}
               loading="lazy"
               width={1080}
               height={1440}
@@ -162,45 +164,24 @@ function Invitation() {
 
           <div className="space-y-5">
             {/* Wedding Day Venue: Taj Resort */}
-            <div className="card-soft overflow-hidden">
-              <div className="relative aspect-video w-full bg-secondary/60">
-                <iframe
-                  src={`https://www.youtube-nocookie.com/embed/${weddingVenue.youtubeEmbedId}`}
-                  title={`${weddingVenue.name} venue video`}
-                  loading="lazy"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  className="h-full w-full border-0"
-                />
-              </div>
-              <div className="p-5">
-                <p className="text-[0.6rem] uppercase tracking-airy text-primary">
-                  Anand Karaj · 5 March 2027 · 11:00 AM
-                </p>
-                <h3 className="mt-1 font-display text-2xl">{weddingVenue.name}</h3>
-                <p className="mt-1 text-sm text-muted-foreground">{weddingVenue.address}</p>
-
-                <div className="mt-5 grid gap-2.5 sm:grid-cols-2">
-                  <a
-                    href={weddingVenue.mapsUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="press flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-primary px-4 text-[0.65rem] uppercase tracking-[0.2em] text-primary-foreground"
-                  >
-                    <MapPin className="h-4 w-4 shrink-0" />
-                    Google Maps
-                  </a>
-                  <a
-                    href={weddingVenue.videoUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="press flex min-h-[48px] items-center justify-center gap-2 rounded-sm border border-primary/45 bg-secondary px-4 text-[0.65rem] uppercase tracking-[0.2em] text-foreground"
-                  >
-                    <PlayCircle className="h-4 w-4 shrink-0" />
-                    Watch Venue Video
-                  </a>
-                </div>
-              </div>
+            <div className="card-soft p-5">
+              <p className="text-[0.6rem] uppercase tracking-airy text-primary">
+                Anand Karaj · 5 March 2027 · 11:00 AM
+              </p>
+              <h3 className="mt-1 font-display text-2xl">{weddingVenue.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{weddingVenue.address}</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Join us for the sacred Anand Karaj ceremony and wedding day celebrations.
+              </p>
+              <a
+                href={weddingVenue.mapsUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="press mt-5 flex min-h-[48px] items-center justify-center gap-2 rounded-sm bg-primary px-5 text-[0.65rem] uppercase tracking-[0.2em] text-primary-foreground"
+              >
+                <MapPin className="h-4 w-4 shrink-0" />
+                Open in Google Maps
+              </a>
             </div>
 
             {/* Pre-Wedding Celebrations Venue: Residence */}

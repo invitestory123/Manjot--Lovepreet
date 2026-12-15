@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { couple } from "@/lib/wedding";
+import { couple, triggerWeddingMusic } from "@/lib/wedding";
 import lantern from "@/assets/watercolor-lantern.png";
 import lanterns from "@/assets/lantern-constellation.png";
 
@@ -25,6 +25,7 @@ export function InvitationOpener() {
   function openInvitation() {
     if (started) return;
     setStarted(true);
+    triggerWeddingMusic();
     sessionStorage.setItem(SESSION_KEY, "true");
     window.setTimeout(() => setClosing(true), 520);
     window.setTimeout(() => {
@@ -84,7 +85,7 @@ export function InvitationOpener() {
         </div>
 
         <span className="border-b border-[#f4d8a1]/60 pb-1 text-[0.68rem] uppercase tracking-[0.26em] text-white/90">
-          {started ? "Opening..." : "Tap to open"}
+          {started ? "Opening..." : "♪ Tap to open"}
         </span>
       </button>
     </div>

@@ -34,9 +34,21 @@ export const weddingVenue = {
   name: "Taj Resort",
   address: "Wedding Palace · Ludhiana",
   mapsUrl: "https://maps.app.goo.gl/k1SEsXmHy4597nBK6?g_st=iw",
-  videoUrl: "https://youtu.be/nBBWEV40PGs?si=0i2e_wpz6WMM6U1p",
-  youtubeEmbedId: "nBBWEV40PGs",
 };
+
+export const weddingSong = {
+  title: "Wedding Song",
+  youtubeId: "nBBWEV40PGs",
+  url: "https://youtu.be/nBBWEV40PGs?si=0i2e_wpz6WMM6U1p",
+};
+
+export const WEDDING_MUSIC_START_EVENT = "wedding-music-start";
+
+export function triggerWeddingMusic() {
+  if (typeof window !== "undefined") {
+    window.dispatchEvent(new CustomEvent(WEDDING_MUSIC_START_EVENT));
+  }
+}
 
 export const events: WeddingEvent[] = [
   {

@@ -1,5 +1,5 @@
 import floral from "@/assets/floral-spray.png";
-import couplePortrait from "@/assets/couple-portrait.jpg";
+import couplePortrait from "@/assets/couple-portrait-illustration.jpg";
 import { PetalTap } from "./PetalTap";
 import { couple } from "@/lib/wedding";
 
