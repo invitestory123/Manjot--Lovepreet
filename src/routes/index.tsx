@@ -8,7 +8,14 @@ import { WishLantern } from "@/components/wedding/WishLantern";
 import { WeddingFooter } from "@/components/wedding/WeddingFooter";
 import { InvitationOpener } from "@/components/wedding/InvitationOpener";
 import { MusicPlayer } from "@/components/wedding/MusicPlayer";
-import { couple, events, residenceVenue, weddingVenue, downloadICS } from "@/lib/wedding";
+import {
+  couple,
+  events,
+  gurudwaraVenue,
+  residenceVenue,
+  weddingVenue,
+  downloadICS,
+} from "@/lib/wedding";
 import { useParallax } from "@/hooks/use-reveal";
 import floral from "@/assets/floral-spray.png";
 import floralDivider from "@/assets/bougainvillea-divider.png";
@@ -21,7 +28,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Join Manjot Singh & Lovepreet Kaur in Ludhiana for Path Bhog, Mehandi, Haldi, Jaago & Anand Karaj (1–5 March 2027) at Family Residence & Taj Resort.",
+          "Join Manjot Singh & Lovepreet Kaur in Ludhiana for Path Bhog, Mehandi, Haldi, Jaago, Anand Karaj at Gurudwara Sahib & Wedding Day celebrations at Taj Resort (1–5 March 2027).",
       },
       { property: "og:title", content: "Manjot Singh & Lovepreet Kaur | Wedding Invitation" },
       {
@@ -49,7 +56,7 @@ function Invitation() {
       <section className="mx-auto max-w-lg px-6 py-14">
         <Reveal>
           <p className="text-center text-[0.62rem] uppercase tracking-airy text-muted-foreground">
-            Counting down to Anand Karaj
+            Counting down to the wedding day
           </p>
           <div className="mt-6">
             <Countdown iso={couple.weddingISO} />
@@ -109,7 +116,7 @@ function Invitation() {
         </Reveal>
         <ul className="space-y-4">
           {events.map((ev, i) => {
-            const isWeddingDay = ev.id === "anand-karaj";
+            const isWeddingDay = ev.id === "anand-karaj" || ev.id === "wedding-day";
             return (
               <li key={ev.id}>
                 <Reveal delay={i * 60}>
@@ -166,12 +173,12 @@ function Invitation() {
             {/* Wedding Day Venue: Taj Resort */}
             <div className="card-soft p-5">
               <p className="text-[0.6rem] uppercase tracking-airy text-primary">
-                Anand Karaj · 5 March 2027 · 11:00 AM
+                Wedding Day · 5 March 2027 (Following Anand Karaj)
               </p>
               <h3 className="mt-1 font-display text-2xl">{weddingVenue.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{weddingVenue.address}</p>
               <p className="mt-2 text-xs text-muted-foreground">
-                Join us for the sacred Anand Karaj ceremony and wedding day celebrations.
+                Join us at Taj Resort after Anand Karaj for wedding day celebrations and feast.
               </p>
               <a
                 href={weddingVenue.mapsUrl}
@@ -182,6 +189,18 @@ function Invitation() {
                 <MapPin className="h-4 w-4 shrink-0" />
                 Open in Google Maps
               </a>
+            </div>
+
+            {/* Anand Karaj Venue: Gurudwara Sahib */}
+            <div className="card-soft p-5">
+              <p className="text-[0.6rem] uppercase tracking-airy text-primary">
+                Anand Karaj · 5 March 2027 · 11:00 AM
+              </p>
+              <h3 className="mt-1 font-display text-2xl">{gurudwaraVenue.name}</h3>
+              <p className="mt-1 text-sm text-muted-foreground">{gurudwaraVenue.address}</p>
+              <p className="mt-2 text-xs text-muted-foreground">
+                Sacred Sikh wedding ceremony (Lavan) before proceeding to Taj Resort.
+              </p>
             </div>
 
             {/* Pre-Wedding Celebrations Venue: Residence */}
@@ -214,7 +233,8 @@ function Invitation() {
           <div className="card-soft p-6 text-center">
             <p className="script text-lg text-primary">Save our date</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Add Path Bhog, Mehandi, Haldi, Jaago and Anand Karaj to your calendar in one tap.
+              Add Path Bhog, Mehandi, Haldi, Jaago, Anand Karaj and Wedding Celebration to your
+              calendar in one tap.
             </p>
             <button
               type="button"

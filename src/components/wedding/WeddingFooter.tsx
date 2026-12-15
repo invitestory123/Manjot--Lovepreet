@@ -68,11 +68,11 @@ export function WeddingFooter() {
 
         <div className="mt-7 grid w-full max-w-sm grid-cols-2 border-y border-primary/25 py-4 text-left">
           <div className="border-r border-primary/25 pr-5">
-            <p className="text-xs text-muted-foreground">Anand Karaj</p>
+            <p className="text-xs text-muted-foreground">Wedding Day</p>
             <p className="mt-1 font-display text-lg">5 March 2027</p>
           </div>
           <div className="pl-5">
-            <p className="text-xs text-muted-foreground">The palace</p>
+            <p className="text-xs text-muted-foreground">Wedding Venue</p>
             <p className="mt-1 font-display text-lg">Taj Resort, Ludhiana</p>
           </div>
         </div>

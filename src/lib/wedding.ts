@@ -5,7 +5,7 @@ export const couple = {
   groomShort: "Manjot",
   tagline: "Two hearts, one lifelong journey",
   dateLabel: "Friday, 5 March 2027",
-  cityLabel: "Taj Resort · Ludhiana",
+  cityLabel: "Gurudwara Sahib & Taj Resort · Ludhiana",
   weddingISO: "2027-03-05T11:00:00+05:30",
 };
 
@@ -28,6 +28,11 @@ export const residenceVenue = {
   address: "Village Phullanwal, PO Basant Avenue, Ludhiana",
   mapsUrl:
     "https://www.google.com/maps/search/?api=1&query=Village+Phullanwal+Basant+Avenue+Ludhiana",
+};
+
+export const gurudwaraVenue = {
+  name: "Gurudwara Sahib",
+  address: "Anand Karaj · 5 March 2027 · 11:00 AM",
 };
 
 export const weddingVenue = {
@@ -106,15 +111,28 @@ export const events: WeddingEvent[] = [
   {
     id: "anand-karaj",
     name: "Anand Karaj",
-    glyph: "❖",
+    glyph: "ੴ",
     dayLabel: "Friday",
     date: "5 March 2027",
     time: "11:00 AM",
-    venue: "Taj Resort",
-    address: "Taj Resort · Wedding Day Celebration",
-    note: "Sacred Lavan and celebrations as two families unite.",
+    venue: "Gurudwara Sahib",
+    address: "Sacred Lavan Ceremony",
+    note: "Sacred Sikh wedding ceremony as two families unite in prayer.",
     isoStart: "2027-03-05T11:00:00+05:30",
-    durationHours: 5,
+    durationHours: 2,
+  },
+  {
+    id: "wedding-day",
+    name: "Wedding Celebration",
+    glyph: "❖",
+    dayLabel: "Friday",
+    date: "5 March 2027",
+    time: "Following Anand Karaj",
+    venue: "Taj Resort",
+    address: "Taj Resort · Ludhiana",
+    note: "Join us at Taj Resort for wedding festivities, feast and blessings.",
+    isoStart: "2027-03-05T13:00:00+05:30",
+    durationHours: 4,
   },
 ];
 
