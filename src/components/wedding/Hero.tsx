@@ -1,5 +1,5 @@
 import floral from "@/assets/floral-spray.png";
-import couplePortrait from "@/assets/couple-portrait-illustration.jpg";
+import coupleIllustration from "@/assets/couple-arch-backview.jpg";
 import { PetalTap } from "./PetalTap";
 import { couple } from "@/lib/wedding";
 
@@ -34,11 +34,11 @@ export function Hero() {
             <div className="overflow-hidden rounded-t-[999px] rounded-b-md border border-primary/35 bg-card p-2 shadow-[0_22px_44px_-22px_rgba(92,80,68,0.32)]">
               <div className="overflow-hidden rounded-t-[999px] rounded-b-sm">
                 <img
-                  src={couplePortrait}
-                  alt={`${couple.groom} and ${couple.bride}`}
+                  src={coupleIllustration}
+                  alt={`Watercolor back-view illustration of ${couple.groom} and ${couple.bride} under a floral wedding arch`}
                   width={1080}
                   height={1440}
-                  className="aspect-[3/4] w-full object-cover object-top"
+                  className="aspect-[3/4] w-full object-cover object-center"
                 />
               </div>
             </div>

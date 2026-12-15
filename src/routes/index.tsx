@@ -12,7 +12,7 @@ import { couple, events, residenceVenue, weddingVenue, downloadICS } from "@/lib
 import { useParallax } from "@/hooks/use-reveal";
 import floral from "@/assets/floral-spray.png";
 import floralDivider from "@/assets/bougainvillea-divider.png";
-import coupleMountain from "@/assets/couple-mountain-illustration.jpg";
+import coupleHands from "@/assets/couple-joined-hands.jpg";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -79,8 +79,8 @@ function Invitation() {
 
           <figure className="card-soft mx-auto mt-8 max-w-xs overflow-hidden p-2.5">
             <img
-              src={coupleMountain}
-              alt={`Watercolor illustration of ${couple.groom} and ${couple.bride} in the mountains`}
+              src={coupleHands}
+              alt={`Watercolor illustration of ${couple.groom} and ${couple.bride} holding hands with mehndi and floral wreath`}
               loading="lazy"
               width={1080}
               height={1440}
